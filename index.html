@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSphere | Personal Carbon Footprint & AI Sustainability Guide</title>
+    <meta name="description" content="Calculate your carbon footprint, get personalized AI recommendations using Gemini 1.5 Flash, track sustainability goals, and sync eco-reminders.">
+    
+    <!-- Premium Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Security: Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://unpkg.com; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://generativelanguage.googleapis.com; img-src 'self' data: https://ui-avatars.com;">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" role="navigation" aria-label="Main Navigation">
+            <div class="logo">
+                <i data-lucide="leaf" class="logo-icon"></i>
+                <span class="logo-text">EcoSphere</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-page="dashboard" id="nav-dashboard" aria-label="View Dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="calculator" id="nav-calculator" aria-label="Carbon Calculator">
+                    <i data-lucide="calculator"></i>
+                    <span>Calculator</span>
+                </button>
+                <button class="nav-item" data-page="assistant" id="nav-assistant" aria-label="AI Sustainability Assistant">
+                    <i data-lucide="message-square-text"></i>
+                    <span>AI Assistant</span>
+                </button>
+                <button class="nav-item" data-page="roadmap" id="nav-roadmap" aria-label="Personal Roadmap">
+                    <i data-lucide="milestone"></i>
+                    <span>Roadmap</span>
+                </button>
+                <button class="nav-item" data-page="settings" id="nav-settings" aria-label="Platform Settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Eco+User&background=10b981&color=ffffff" alt="User Avatar" class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Eco Citizen</span>
+                        <span class="user-role" id="user-badge-level">Eco Rookie</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="page-heading">Dashboard Overview</h1>
+                    <p id="page-subheading">Track, analyze, and reduce your carbon footprint.</p>
+                </div>
+                <div class="quick-status">
+                    <div class="status-pill green">
+                        <i data-lucide="zap"></i>
+                        <span>Grid Intensity: <strong id="header-grid-intensity">Average</strong></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Sections -->
+            <div class="content-wrapper">
+                
+                <!-- SECTION 1: DASHBOARD -->
+                <section id="page-dashboard" class="page-section active">
+                    <div class="dashboard-grid">
+                        
+                        <!-- Footprint Core Metric Card -->
+                        <div class="card metric-card glass">
+                            <div class="card-header">
+                                <h3>Your Footprint</h3>
+                                <i data-lucide="globe" class="text-green"></i>
+                            </div>
+                            <div class="metric-value">
+                                <span id="total-footprint-value">0.0</span>
+                                <span class="unit">tons CO₂e/yr</span>
+                            </div>
+                            <div class="metric-comparison" id="metric-comparison-text">
+                                Complete the calculator to see your comparison.
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="footprint-bar-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Badge Progression Card -->
+                        <div class="card badge-card glass">
+                            <div class="card-header">
+                                <h3>Gamification Badges</h3>
+                                <i data-lucide="award" class="text-amber"></i>
+                            </div>
+                            <div class="badge-grid" id="badges-container">
+                                <!-- Badges will be generated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Carbon Breakdown Chart -->
+                        <div class="card chart-card glass span-2">
+                            <div class="card-header">
+                                <h3>Footprint Breakdown</h3>
+                                <i data-lucide="pie-chart" class="text-indigo"></i>
+                            </div>
+                            <div class="chart-content">
+                                <div class="chart-svg-container">
+                                    <svg viewBox="0 0 200 200" id="breakdown-pie-chart" class="pie-chart-svg">
+                                        <!-- Dynamic segments inserted here -->
+                                        <circle cx="100" cy="100" r="70" fill="transparent" stroke="var(--bg-card)" stroke-width="20"></circle>
+                                        <text x="100" y="105" text-anchor="middle" fill="var(--text-main)" font-size="14" font-weight="bold">No Data</text>
+                                    </svg>
+                                </div>
+                                <div class="chart-legend" id="chart-legend-container">
+                                    <!-- Dynamic legend -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Action Card -->
+                        <div class="card action-card glass">
+                            <div class="card-header">
+                                <h3>Smart Suggestion</h3>
+                                <i data-lucide="lightbulb" class="text-amber"></i>
+                            </div>
+                            <div class="quick-suggestion-body">
+                                <p id="quick-suggestion-text">Complete your calculator data in the "Calculator" tab to generate personalized recommendations.</p>
+                                <button class="btn btn-primary btn-sm" id="btn-quick-action" onclick="switchPage('calculator')">
+                                    Go to Calculator
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Comparative Scale Card -->
+                        <div class="card comparative-card glass">
+                            <div class="card-header">
+                                <h3>Where Do You Stand?</h3>
+                                <i data-lucide="trending-up" class="text-indigo"></i>
+                            </div>
+                            <div class="comparative-bars" id="comparative-bars-container">
+                                <!-- Comparative bars populated dynamically -->
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- SECTION 2: CALCULATOR -->
+                <section id="page-calculator" class="page-section">
+                    <div class="calculator-container">
+                        <!-- Tab navigation for categories -->
+                        <div class="calculator-tabs">
+                            <button class="calc-tab active" data-cat="energy">
+                                <i data-lucide="home"></i> Household Energy
+                            </button>
+                            <button class="calc-tab" data-cat="transport">
+                                <i data-lucide="car"></i> Transportation
+                            </button>
+                            <button class="calc-tab" data-cat="diet">
+                                <i data-lucide="beef"></i> Diet & Food
+                            </button>
+                            <button class="calc-tab" data-cat="waste">
+                                <i data-lucide="trash-2"></i> Waste & Recycling
+                            </button>
+                        </div>
+
+                        <!-- Tab contents -->
+                        <div class="calc-content-cards">
+                            
+                            <!-- Household Energy Inputs -->
+                            <div class="calc-panel active" id="calc-panel-energy">
+                                <div class="panel-header">
+                                    <h2>Household Energy Consumption</h2>
+                                    <p>Your home's heating, cooling, and electricity are key sources of emissions.</p>
+                                </div>
+                                <div class="input-group">
+                                    <label for="energy-electricity">Monthly Electricity Usage (kWh)</label>
+                                    <div class="input-slider-wrapper">
+                                        <input type="range" id="energy-electricity" min="0" max="1500" value="300" class="slider">
+                                        <span class="range-value" id="val-electricity">300 kWh</span>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="energy-clean-source">Clean/Renewable Energy Share (%)</label>
+                                    <div class="input-slider-wrapper">
+                                        <input type="range" id="energy-clean-source" min="0" max="100" value="0" class="slider">
+                                        <span class="range-value" id="val-clean-source">0%</span>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="energy-heating">Primary Heating Fuel Source</label>
+                                    <select id="energy-heating" class="form-select">
+                                        <option value="electric-heatpump">Electric Heat Pump (Most Efficient)</option>
+                                        <option value="natural-gas" selected>Natural Gas</option>
+                                        <option value="fuel-oil">Heating Oil / Diesel</option>
+                                        <option value="none">No Heating (Temperate/Mild Climate)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Transportation Inputs -->
+                            <div class="calc-panel" id="calc-panel-transport">
+                                <div class="panel-header">
+                                    <h2>Transportation Commutes</h2>
+                                    <p>Track your commutes by vehicle, public transit, and flights.</p>
+                                </div>
+                                <div class="input-group">
+                                    <label for="transport-car-distance">Annual Driving Distance (km/year)</label>
+                                    <div class="input-slider-wrapper">
+                                        <input type="range" id="transport-car-distance" min="0" max="40000" step="500" value="10000" class="slider">
+                                        <span class="range-value" id="val-car-distance">10,000 km</span>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="transport-car-type">Vehicle Fuel Type</label>
+                                    <select id="transport-car-type" class="form-select">
+                                        <option value="petrol" selected>Gasoline / Petrol Car</option>
+                                        <option value="diesel">Diesel Car</option>
+                                        <option value="hybrid">Hybrid Car</option>
+                                        <option value="ev">Electric Vehicle (EV)</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="transport-transit">Weekly Public Transit Use (Hours/week)</label>
+                                    <div class="input-slider-wrapper">
+                                        <input type="range" id="transport-transit" min="0" max="40" value="5" class="slider">
+                                        <span class="range-value" id="val-transit">5 hours</span>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="transport-flights">Flights taken per year (Flights/year)</label>
+                                    <div class="input-slider-wrapper">
+                                        <input type="range" id="transport-flights" min="0" max="15" value="2" class="slider">
+                                        <span class="range-value" id="val-flights">2 flights</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Diet & Food Inputs -->
+                            <div class="calc-panel" id="calc-panel-diet">
+                                <div class="panel-header">
+                                    <h2>Diet & Food Consumption</h2>
+                                    <p>Food production accounts for substantial land, methane, and transport emissions.</p>
+                                </div>
+                                <div class="input-group">
+                                    <label for="diet-type">Diet Description</label>
+                                    <select id="diet-type" class="form-select">
+                                        <option value="meat-heavy">Meat Lover (High meat consumption, beef/pork)</option>
+                                        <option value="balanced" selected>Average/Balanced (Mix of meats, fish, vegetables)</option>
+                                        <option value="vegetarian">Vegetarian (No meat/fish, includes dairy/eggs)</option>
+                                        <option value="vegan">Vegan (Strict plant-based, no animal products)</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="diet-organic">Organic & Locally Sourced Food Share (%)</label>
+                                    <div class="input-slider-wrapper">
+                                        <input type="range" id="diet-organic" min="0" max="100" value="20" class="slider">
+                                        <span class="range-value" id="val-organic">20%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Waste Inputs -->
+                            <div class="calc-panel" id="calc-panel-waste">
+                                <div class="panel-header">
+                                    <h2>Waste & Recycling Habits</h2>
+                                    <p>Landfills generate methane. Recycling and composting mitigate these emissions.</p>
+                                </div>
+                                <div class="input-group">
+                                    <label for="waste-generation">Household Trash Bags Generated (per week)</label>
+                                    <div class="input-slider-wrapper">
+                                        <input type="range" id="waste-generation" min="0" max="10" value="2" class="slider">
+                                        <span class="range-value" id="val-waste">2 bags</span>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label>Check what materials you regularly recycle:</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="recycle-paper" checked>
+                                            <span class="checkmark"></span> Paper & Cardboard
+                                        </label>
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="recycle-plastic" checked>
+                                            <span class="checkmark"></span> Plastics
+                                        </label>
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="recycle-glass">
+                                            <span class="checkmark"></span> Glass Bottles
+                                        </label>
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="recycle-metal">
+                                            <span class="checkmark"></span> Aluminum & Metal Cans
+                                        </label>
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="recycle-compost">
+                                            <span class="checkmark"></span> Organic Waste / Composting
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Dynamic footers displaying immediate impact -->
+                        <div class="calc-summary-panel glass">
+                            <div class="summary-details">
+                                <div class="summary-metric">
+                                    <span class="label">Calculated Footprint:</span>
+                                    <span class="value text-green" id="calc-live-total">0.0</span>
+                                    <span class="unit">t CO₂e/yr</span>
+                                </div>
+                            </div>
+                            <div class="summary-actions">
+                                <button class="btn btn-success" id="btn-save-footprint">
+                                    Save & View Dashboard
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- SECTION 3: AI ASSISTANT -->
+                <section id="page-assistant" class="page-section">
+                    <div class="chat-container glass">
+                        <div class="chat-header">
+                            <div class="assistant-info">
+                                <div class="assistant-avatar">
+                                    <i data-lucide="sparkles"></i>
+                                </div>
+                                <div class="assistant-details">
+                                    <h3>EcoSphere Advisor</h3>
+                                    <span class="status-indicator online">Powered by Gemini 1.5 Flash</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-sm" id="btn-clear-chat" aria-label="Clear chat session">
+                                <i data-lucide="trash-2"></i> Clear Chat
+                            </button>
+                        </div>
+                        
+                        <!-- Chat history -->
+                        <div class="chat-history" id="chat-history-container">
+                            <div class="chat-message model">
+                                <div class="message-content">
+                                    Hello! I am your AI Sustainability Assistant. Based on your current footprint inputs, I can help you find high-impact ways to cut down emissions.
+                                    <br><br>
+                                    How can I help you today?
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat suggestions -->
+                        <div class="chat-suggestions">
+                            <button class="suggestion-pill" data-prompt="Analyze my current footprint and give me 3 high-impact recommendations.">
+                                Analyze my footprint
+                            </button>
+                            <button class="suggestion-pill" data-prompt="What are some easy daily habits to reduce home electricity consumption?">
+                                Reduce electricity tips
+                            </button>
+                            <button class="suggestion-pill" data-prompt="How does a plant-based diet compare to a meat-based diet in terms of CO2 savings?">
+                                Vegan vs Meat impact
+                            </button>
+                        </div>
+
+                        <!-- Chat input -->
+                        <form class="chat-input-area" id="chat-input-form">
+                            <input type="text" id="chat-message-input" placeholder="Type a message or ask a sustainability question..." aria-label="Chat input message" required>
+                            <button type="submit" class="btn btn-success btn-icon" id="btn-send-message" aria-label="Send message">
+                                <i data-lucide="send"></i>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: ROADMAP -->
+                <section id="page-roadmap" class="page-section">
+                    <div class="roadmap-layout">
+                        <!-- Left panel: Carbon reduction goals -->
+                        <div class="roadmap-goals">
+                            <div class="section-title-wrapper">
+                                <h2>Your Reduction Checklist</h2>
+                                <p>Select actions to commit to and track your potential carbon savings.</p>
+                            </div>
+                            
+                            <div class="goals-list" id="roadmap-goals-list">
+                                <!-- Populated dynamically by app.js -->
+                            </div>
+                        </div>
+
+                        <!-- Right panel: Goals Summary -->
+                        <div class="roadmap-summary">
+                            <div class="card glass sticky-card">
+                                <h3>Roadmap Dashboard</h3>
+                                <div class="roadmap-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Committed Actions</span>
+                                        <span class="stat-val" id="roadmap-active-count">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Committed Savings</span>
+                                        <span class="stat-val text-green" id="roadmap-savings-val">0 kg</span>
+                                    </div>
+                                </div>
+                                <div class="goal-progress-container">
+                                    <div class="goal-progress-bar">
+                                        <div class="goal-progress-fill" id="goal-progress-fill-bar" style="width: 0%"></div>
+                                    </div>
+                                    <span class="goal-percentage-text" id="goal-percentage-text">0% of goals completed</span>
+                                </div>
+                                <div class="roadmap-helper">
+                                    <p>Once you commit to an action, you can add it as a calendar reminder to stay on track!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: SETTINGS -->
+                <section id="page-settings" class="page-section">
+                    <div class="settings-grid">
+                        
+                        <!-- Configuration Form -->
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3>Configuration & Localization</h3>
+                                <i data-lucide="sliders" class="text-green"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="settings-api-key">Gemini API Key</label>
+                                    <div class="api-key-input-wrapper">
+                                        <input type="password" id="settings-api-key" placeholder="Enter your Google Gemini API Key" class="form-control">
+                                        <button class="btn-toggle-visibility" type="button" id="btn-toggle-key-visibility" aria-label="Toggle password visibility">
+                                            <i data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                    <span class="helper-text">Your API key is stored locally in your browser's local storage and is sent directly to Google APIs.</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="settings-country">Localization (Country)</label>
+                                    <select id="settings-country" class="form-select">
+                                        <option value="us">United States (Grid Intensity: ~370g CO2/kWh)</option>
+                                        <option value="in" selected>India (Grid Intensity: ~720g CO2/kWh)</option>
+                                        <option value="uk">United Kingdom (Grid Intensity: ~180g CO2/kWh)</option>
+                                        <option value="de">Germany (Grid Intensity: ~310g CO2/kWh)</option>
+                                        <option value="global">Global Average (Grid Intensity: ~450g CO2/kWh)</option>
+                                    </select>
+                                    <span class="helper-text">Choosing a localized option modifies electricity calculations based on national grid emission factors.</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="settings-household">Household Size</label>
+                                    <select id="settings-household" class="form-select">
+                                        <option value="1">1 Person (Single Household)</option>
+                                        <option value="2" selected>2 People</option>
+                                        <option value="3">3 People</option>
+                                        <option value="4">4 People</option>
+                                        <option value="5">5+ People</option>
+                                    </select>
+                                    <span class="helper-text">Household energy emissions (electricity, heating) will be shared across household members.</span>
+                                </div>
+
+                                <button class="btn btn-success" id="btn-save-settings">
+                                    Save Settings
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- System Status -->
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3>Application Info</h3>
+                                <i data-lucide="info" class="text-indigo"></i>
+                            </div>
+                            <div class="card-body">
+                                <div class="status-list">
+                                    <div class="status-item">
+                                        <span class="label">AI Assistant Status:</span>
+                                        <span class="badge" id="status-assistant-badge">Offline (Key Missing)</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="label">Saved Data:</span>
+                                        <span class="val" id="status-saved-data">Local Storage Only</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="label">Local Workspace:</span>
+                                        <span class="val"><code>/carbon</code></span>
+                                    </div>
+                                </div>
+                                <div class="info-block">
+                                    <h4>Scientific References:</h4>
+                                    <ul>
+                                        <li>Electricity factors derived from IEA (International Energy Agency) average reports.</li>
+                                        <li>Diet footprints sourced from Oxford University study on food emissions.</li>
+                                        <li>Transit estimates sourced from DEFRA vehicle factor standards.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Core Logic script -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
